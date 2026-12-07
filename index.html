@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="人工智能课堂笔记学习项目：知识梳理、重点回顾、闪卡与课堂测验。">
+  <meta name="theme-color" content="#123b36">
+  <title>知序 · AI 课堂笔记</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+      <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+      <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path>
+    </symbol>
+    <symbol id="icon-cards" viewBox="0 0 24 24">
+      <rect x="7" y="4" width="13" height="16" rx="2"></rect>
+      <path d="M7 8H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"></path>
+      <path d="M11 9h5M11 13h5"></path>
+    </symbol>
+    <symbol id="icon-quiz" viewBox="0 0 24 24">
+      <path d="M9 18h6M10 22h4"></path>
+      <path d="M9.2 14.7A7 7 0 1 1 15 14.7c-.8.6-1 1.4-1 2.3H10c0-.9-.2-1.7-.8-2.3Z"></path>
+      <path d="M12 9v4"></path>
+    </symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24">
+      <circle cx="6" cy="6" r="2"></circle>
+      <circle cx="18" cy="7" r="2"></circle>
+      <circle cx="12" cy="18" r="2"></circle>
+      <path d="m8 6.7 8 .1M7.3 8l3.5 8M16.6 8.7 13 16.5"></path>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-4-4"></path>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M20.5 14.4A8.5 8.5 0 0 1 9.6 3.5 8.5 8.5 0 1 0 20.5 14.4Z"></path>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"></path>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6"></path>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"></path>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 7v5l3 2"></path>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="m12 2 1.5 5.2L19 9l-5.5 1.8L12 16l-1.5-5.2L5 9l5.5-1.8L12 2ZM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"></path>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"></path>
+    </symbol>
+    <symbol id="icon-print" viewBox="0 0 24 24">
+      <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+      <rect x="6" y="14" width="12" height="8"></rect>
+    </symbol>
+    <symbol id="icon-rotate" viewBox="0 0 24 24">
+      <path d="M20 7v5h-5M4 17v-5h5"></path>
+      <path d="M6.1 9a7 7 0 0 1 11.7-2L20 12M4 12l2.2 5a7 7 0 0 0 11.7-2"></path>
+    </symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+      <path d="m15 18-6-6 6-6"></path>
+    </symbol>
+    <symbol id="icon-lightbulb" viewBox="0 0 24 24">
+      <path d="M9 18h6M10 22h4"></path>
+      <path d="M8.5 14.5A6 6 0 1 1 15.5 14.5c-.9.6-1.5 1.5-1.5 2.5h-4c0-1-.6-1.9-1.5-2.5Z"></path>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"></path>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="sidebar-head">
+        <a class="brand" href="#dashboard" data-view-link="dashboard" aria-label="知序 AI 课堂笔记首页">
+          <span class="brand-mark" aria-hidden="true">知</span>
+          <span class="brand-copy">
+            <strong>知序</strong>
+            <small>AI CLASS NOTES</small>
+          </span>
+        </a>
+        <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="关闭导航">
+          <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+
+      <div class="course-label">
+        <span class="course-dot" aria-hidden="true"></span>
+        <div>
+          <small>当前课程</small>
+          <strong>人工智能导论</strong>
+        </div>
+      </div>
+
+      <nav class="primary-nav">
+        <p class="nav-caption">学习空间</p>
+        <button class="nav-item is-active" type="button" data-view="dashboard">
+          <svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>
+          <span>学习概览</span>
+        </button>
+        <button class="nav-item" type="button" data-view="notes">
+          <svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+          <span>课堂笔记</span>
+          <span class="nav-count" id="nav-notes-count">18</span>
+        </button>
+        <button class="nav-item" type="button" data-view="review">
+          <svg class="icon" aria-hidden="true"><use href="#icon-cards"></use></svg>
+          <span>记忆闪卡</span>
+        </button>
+        <button class="nav-item" type="button" data-view="quiz">
+          <svg class="icon" aria-hidden="true"><use href="#icon-quiz"></use></svg>
+          <span>课堂测验</span>
+        </button>
+        <button class="nav-item" type="button" data-view="roadmap">
+          <svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg>
+          <span>知识地图</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>课程掌握度</span>
+          <strong id="sidebar-progress-value">0%</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="课程掌握度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sidebar-progress-bar">
+          <span></span>
+        </div>
+        <p>每标记一个知识点，进度会自动保存。</p>
+      </div>
+
+      <div class="profile">
+        <span class="avatar" aria-hidden="true">AI</span>
+        <div>
+          <strong>本学期学习者</strong>
+          <small>已连续学习 6 天</small>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebar-scrim" aria-hidden="true"></div>
+
+    <main class="main-content" id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-button" id="menu-button" type="button" aria-label="打开导航" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
+          </button>
+          <p class="breadcrumb"><span>人工智能导论</span><b>/</b><strong id="page-label">学习概览</strong></p>
+        </div>
+
+        <div class="topbar-actions">
+          <form class="global-search" id="global-search-form" role="search">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <label class="sr-only" for="global-search">搜索课堂笔记</label>
+            <input id="global-search" type="search" placeholder="搜索概念、公式、易错点…" autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </form>
+          <button class="icon-button" id="print-button" type="button" aria-label="打印课堂笔记" data-tooltip="打印笔记">
+            <svg class="icon" aria-hidden="true"><use href="#icon-print"></use></svg>
+          </button>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深色模式" aria-pressed="false">
+            <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+            <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="views">
+        <section class="view is-active" id="view-dashboard" data-view-panel="dashboard" aria-labelledby="dashboard-title">
+          <div class="dashboard-hero">
+            <div class="hero-copy">
+              <p class="eyebrow"><span></span>第 6 周 · 课堂同步整理</p>
+              <h1 id="dashboard-title">把老师讲过的，<br>变成真正<span>学会的。</span></h1>
+              <p class="hero-description">六条知识主线、18 个关键概念，已经按“理解—记忆—检测”重新梳理。今天只需要沿着复习队列走完三小步。</p>
+              <div class="hero-actions">
+                <button class="button button-primary" type="button" data-go-view="review">
+                  开始今日复习
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                </button>
+                <button class="button button-secondary" type="button" data-go-view="notes">
+                  查看课堂笔记
+                </button>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="hero-core">
+                <span>AI</span>
+                <small>KNOWLEDGE<br>SYSTEM</small>
+              </div>
+              <span class="node node-a">搜索</span>
+              <span class="node node-b">学习</span>
+              <span class="node node-c">推理</span>
+              <span class="node node-d">伦理</span>
+            </div>
+          </div>
+
+          <div class="stat-row" aria-label="学习数据">
+            <article class="stat-card">
+              <div class="stat-icon warm"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg></div>
+              <div><strong id="stat-topics">18</strong><span>核心知识点</span></div>
+              <small>覆盖 6 个章节</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon green"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></div>
+              <div><strong id="stat-mastered">0</strong><span>已掌握</span></div>
+              <small id="stat-mastered-note">从第一讲开始标记</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon blue"><svg class="icon" aria-hidden="true"><use href="#icon-quiz"></use></svg></div>
+              <div><strong id="stat-quiz">—</strong><span>测验最佳</span></div>
+              <small>共 6 道课堂题</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon coral"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg></div>
+              <div><strong>35<em> min</em></strong><span>建议复习</span></div>
+              <small>碎片时间即可完成</small>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel study-plan">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-kicker">TODAY'S PLAN</p>
+                  <h2>今天的复习队列</h2>
+                </div>
+                <div class="mini-progress-copy"><strong id="plan-count">0/3</strong><span>完成</span></div>
+              </div>
+              <div class="plan-list" id="learning-plan-list"></div>
+              <div class="plan-footer">
+                <div class="progress-track" role="progressbar" aria-label="今日计划完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="plan-progress">
+                  <span></span>
+                </div>
+                <p><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg> 小步完成，比一次记完更牢。</p>
+              </div>
+            </article>
+
+            <article class="teacher-note">
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <p class="section-kicker">老师这句话，值得记住</p>
+              <blockquote>“人工智能不是一种算法，而是一整套让机器感知、推理、学习和行动的方法。”</blockquote>
+              <footer>
+                <span class="quote-line"></span>
+                <div><strong>第 1 讲 · 课程导论</strong><small>课堂重点摘录</small></div>
+              </footer>
+              <button class="text-button" type="button" data-go-view="notes">回到原笔记 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
+            </article>
+          </div>
+
+          <section class="course-section" aria-labelledby="course-overview-title">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-kicker">COURSE OVERVIEW</p>
+                <h2 id="course-overview-title">六讲，一张完整的知识脉络</h2>
+              </div>
+              <button class="text-button" type="button" data-go-view="roadmap">打开知识地图 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
+            </div>
+            <div class="module-overview-grid" id="module-overview-grid"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-notes" data-view-panel="notes" aria-labelledby="notes-title" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow"><span></span>课堂内容二次整理</p>
+              <h1 id="notes-title">课堂笔记</h1>
+              <p>把“听过”拆成概念、逻辑、公式与易错点。点击章节标题可展开或收起。</p>
+            </div>
+            <div class="page-heading-actions">
+              <button class="button button-secondary" id="add-note-button" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                补充个人笔记
+              </button>
+              <button class="button button-primary" id="print-notes-button" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-print"></use></svg>
+                打印复习
+              </button>
+            </div>
+          </div>
+
+          <div class="notes-toolbar">
+            <div class="filter-chips" role="group" aria-label="按章节筛选">
+              <button class="filter-chip is-active" type="button" data-filter="all">全部</button>
+              <button class="filter-chip" type="button" data-filter="foundations">基础</button>
+              <button class="filter-chip" type="button" data-filter="search">搜索</button>
+              <button class="filter-chip" type="button" data-filter="knowledge">知识表示</button>
+              <button class="filter-chip" type="button" data-filter="ml">机器学习</button>
+              <button class="filter-chip" type="button" data-filter="neural">神经网络</button>
+              <button class="filter-chip" type="button" data-filter="ethics">应用伦理</button>
+            </div>
+            <div class="notes-toolbar-end">
+              <label class="notes-search">
+                <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+                <span class="sr-only">在课堂笔记中搜索</span>
+                <input id="notes-search" type="search" placeholder="在本页搜索" autocomplete="off">
+              </label>
+              <div class="notes-summary">
+                <span id="notes-result-count">18 个知识点</span>
+                <button class="expand-all-button" id="expand-all-button" type="button">全部展开</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="notes-modules" id="notes-modules"></div>
+
+          <section class="custom-notes-section" id="custom-notes-section" aria-labelledby="custom-notes-title" hidden>
+            <div class="section-heading-row">
+              <div>
+                <p class="section-kicker">MY NOTES</p>
+                <h2 id="custom-notes-title">我的补充笔记</h2>
+              </div>
+            </div>
+            <div class="custom-note-list" id="custom-note-list"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-review" data-view-panel="review" aria-labelledby="review-title" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow"><span></span>主动回忆 · 间隔复习</p>
+              <h1 id="review-title">记忆闪卡</h1>
+              <p>先在心里回答，再翻面核对。不要只是“看会了”，要能自己讲出来。</p>
+            </div>
+            <div class="review-counter"><strong id="flashcard-index">01</strong><span>/ <b id="flashcard-total">10</b></span></div>
+          </div>
+
+          <div class="review-layout">
+            <div class="flashcard-stage">
+              <button class="flashcard" id="flashcard" type="button" aria-label="点击翻转闪卡">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-meta"><span id="flashcard-chapter">第 1 讲</span><span>点击翻面</span></span>
+                  <span class="flashcard-tag" id="flashcard-tag">核心概念</span>
+                  <strong id="flashcard-question">什么是理性智能体？</strong>
+                  <span class="flashcard-hint">尝试用自己的话说出答案</span>
+                  <span class="flip-cue"><svg class="icon" aria-hidden="true"><use href="#icon-rotate"></use></svg> 翻转查看答案</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-meta"><span>参考答案</span><span>再次点击返回</span></span>
+                  <span class="flashcard-answer" id="flashcard-answer"></span>
+                  <span class="flip-cue">判断自己是否真的想起来</span>
+                </span>
+              </button>
+              <div class="review-actions">
+                <button class="button button-secondary" id="flashcard-prev" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+                  上一张
+                </button>
+                <button class="button button-soft" id="flashcard-fuzzy" type="button">还不熟</button>
+                <button class="button button-primary" id="flashcard-mastered" type="button">已经掌握</button>
+                <button class="button button-secondary" id="flashcard-next" type="button">
+                  下一张
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <aside class="review-sidebar">
+              <article class="review-progress-card">
+                <p class="section-kicker">REVIEW STATUS</p>
+                <h2>这轮复习</h2>
+                <div class="radial-progress" id="review-radial" style="--progress: 0">
+                  <div><strong id="review-done-count">0</strong><span>已判断</span></div>
+                </div>
+                <div class="review-legend">
+                  <span><i class="legend-dot mastered"></i> 已掌握 <b id="review-mastered-count">0</b></span>
+                  <span><i class="legend-dot fuzzy"></i> 需回看 <b id="review-fuzzy-count">0</b></span>
+                </div>
+              </article>
+              <article class="review-tip">
+                <svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg>
+                <div>
+                  <strong>复习不是重读</strong>
+                  <p>合上笔记后主动回忆，再把答案与课堂要点对照，记忆会更牢。</p>
+                </div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-quiz" data-view-panel="quiz" aria-labelledby="quiz-title" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow"><span></span>6 道题 · 检查真实理解</p>
+              <h1 id="quiz-title">课堂测验</h1>
+              <p>选完答案才会显示解析。答错也没关系，解析会带你回到对应知识点。</p>
+            </div>
+            <div class="best-score">
+              <span>个人最佳</span>
+              <strong id="best-score">—</strong>
+            </div>
+          </div>
+
+          <div class="quiz-shell" id="quiz-area"></div>
+        </section>
+
+        <section class="view" id="view-roadmap" data-view-panel="roadmap" aria-labelledby="roadmap-title" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow"><span></span>从概念到系统</p>
+              <h1 id="roadmap-title">知识地图</h1>
+              <p>不是孤立地背章节，而是看清每种方法解决什么问题、彼此如何连接。</p>
+            </div>
+            <button class="button button-secondary" id="roadmap-print-button" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-print"></use></svg>
+              打印知识地图
+            </button>
+          </div>
+
+          <div class="roadmap-intro">
+            <div class="roadmap-intro-copy">
+              <span class="roadmap-badge">AI 系统全景</span>
+              <h2>感知环境，表示知识，<br>做出决策，再持续学习。</h2>
+              <p>课堂中的搜索、推理与学习，分别回答三个问题：下一步做什么、已知什么、如何从经验中变好。</p>
+            </div>
+            <div class="system-loop" aria-label="人工智能系统闭环：感知、表示、推理、行动、学习">
+              <div class="loop-center"><strong>AI</strong><span>智能系统</span></div>
+              <span class="loop-node loop-perceive">感知</span>
+              <span class="loop-node loop-represent">表示</span>
+              <span class="loop-node loop-reason">推理</span>
+              <span class="loop-node loop-act">行动</span>
+              <span class="loop-node loop-learn">学习</span>
+              <svg viewBox="0 0 460 270" aria-hidden="true">
+                <path d="M126 55 C185 20 275 20 334 55"></path>
+                <path d="M370 94 C410 130 410 165 370 190"></path>
+                <path d="M334 218 C275 245 185 245 126 218"></path>
+                <path d="M88 190 C52 162 52 120 88 94"></path>
+              </svg>
+            </div>
+          </div>
+
+          <section class="learning-path-section" aria-labelledby="learning-path-title">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-kicker">LEARNING PATH</p>
+                <h2 id="learning-path-title">课程学习路径</h2>
+              </div>
+              <p class="section-side-note">前 3 讲重在“推演”，后 3 讲重在“从数据中学习”。</p>
+            </div>
+            <div class="learning-path" id="learning-path"></div>
+          </section>
+
+          <div class="roadmap-bottom-grid">
+            <section class="formula-sheet" aria-labelledby="formula-title">
+              <div class="section-heading-row">
+                <div>
+                  <p class="section-kicker">FORMULA SHEET</p>
+                  <h2 id="formula-title">考试前，先看这 4 个公式</h2>
+                </div>
+              </div>
+              <div class="formula-list">
+                <article>
+                  <span>01 · A* 搜索</span>
+                  <code>f(n) = g(n) + h(n)</code>
+                  <p>g 是已知代价，h 是到目标的估计代价。树搜索中 h 不高估时，A* 可保证最优。</p>
+                </article>
+                <article>
+                  <span>02 · 精确率与召回率</span>
+                  <code>P = TP/(TP+FP)<br>R = TP/(TP+FN)</code>
+                  <p>精确率回答“查得准不准”，召回率回答“该查的有没有漏”。</p>
+                </article>
+                <article>
+                  <span>03 · F1 分数</span>
+                  <code>F1 = 2PR/(P+R)</code>
+                  <p>精确率与召回率的调和平均，适合类别不平衡场景。</p>
+                </article>
+                <article>
+                  <span>04 · 梯度下降</span>
+                  <code>θ ← θ − α∇J(θ)</code>
+                  <p>沿损失函数下降方向更新参数，α 是学习率，过大可能震荡、发散。</p>
+                </article>
+              </div>
+            </section>
+
+            <aside class="exam-focus">
+              <p class="section-kicker">EXAM FOCUS</p>
+              <h2>最容易混淆的 3 组概念</h2>
+              <div class="compare-row">
+                <strong>BFS / UCS</strong>
+                <p>BFS 按层数最少；UCS 按累计代价最小。边权不同时，两者结果可能不同。</p>
+              </div>
+              <div class="compare-row">
+                <strong>验证集 / 测试集</strong>
+                <p>验证集参与调参；测试集只用于最后评估，不能反复拿来挑选模型。</p>
+              </div>
+              <div class="compare-row">
+                <strong>监督学习 / 强化学习</strong>
+                <p>前者有明确标签；后者通过与环境交互得到的奖励信号逐步优化策略。</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="note-dialog" id="note-dialog" aria-labelledby="note-dialog-title">
+    <form method="dialog" id="note-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="section-kicker">PERSONAL NOTE</p>
+          <h2 id="note-dialog-title">补充一条课堂笔记</h2>
+        </div>
+        <button class="icon-button" id="note-dialog-close" type="button" aria-label="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+      <label class="field">
+        <span>所属章节</span>
+        <select id="note-chapter" required></select>
+      </label>
+      <label class="field">
+        <span>笔记标题</span>
+        <input id="note-title" type="text" maxlength="50" placeholder="例如：A* 启发式函数为什么不能高估？" required>
+      </label>
+      <label class="field">
+        <span>内容</span>
+        <textarea id="note-content" rows="5" maxlength="500" placeholder="记下老师的例子、你的疑问，或自己的理解…" required></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="note-cancel" type="button">取消</button>
+        <button class="button button-primary" type="submit">保存笔记</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
